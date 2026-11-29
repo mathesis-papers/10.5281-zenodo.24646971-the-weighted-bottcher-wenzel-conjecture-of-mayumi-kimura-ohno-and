@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The weighted Boettcher--Wenzel conjecture of Mayumi, Kimura, Ohno and Chruscinski: the mixed-norm case},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Mixed weighted--unweighted commutator bound; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{F}}
+\newcommand{\C}{\mathbb C}
+\title{The weighted B\"ottcher--Wenzel conjecture of Mayumi, Kimura, Ohno and Chru\'sci\'nski: the mixed-norm case}
+\author{Haobo Ma\thanks{ChronoAI Pte Ltd, Singapore.}\and Wenlin Zhang\thanks{National University of Singapore; ChronoAI Pte Ltd, Singapore.}}
+\date{29 October 2026}
+\newcommand{\leanbase}{https://github.com/the-omega-institute/trureturing/blob/825c45ec540a33564ceff35e4e368ddc0e95f6ae/D5/S3/Quantum/Matrix/}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Conjecture~1(ii), equation~(15) of Mayumi, Kimura, Ohno and Chru\'sci\'nski~\cite[\S2, p.~6]{MKOC}, arXiv:2403.04199v2: for complex square matrices $A,B$ and a positive definite weight $W$ with extreme eigenvalues $m$ and $M$, $\|[A,B]\|_W^2\leq(1+M/m)\|A\|_W^2\|B\|_{\HS}^2$, by a projection estimate and a square completion for two-level weights.
+For every orthogonal projection $P$, our estimate is
+$\|[A,B]P\|_{\HS}^{2}\leq(\|A\|_{\HS}^{2}+2\|AP\|_{\HS}^{2}+2\sqrt{\|AP\|_{\HS}^{2}g(A)})\|B\|_{\HS}^{2}$,
+where $g(A)=2\|A\|_{\HS}^{2}-\|\ad_A\|_{\HS\to\HS}^{2}\geq0$.
+This is a different proof of the same inequality as Liu's~\cite[Theorem~1.1]{Liu}.
+\end{abstract}
+
+\paragraph{Setting and result.}
+All matrices are in $M_n(\C)$, $n\geq1$, $X^*$ denotes the conjugate transpose,
+$f(X)=\tr(X^*X)=\|X\|_{\HS}^2$, and $\langle X,Y\rangle=\tr(X^*Y)$.
+The norm $\|\cdot\|_{\op}$ acts on vectors in $\C^n$; the norm of
+$\ad_A:X\mapsto AX-XA$ acts on the Hilbert space of matrices with the Frobenius norm.
+For a positive definite $W$, write $\|X\|_W^2=\tr(X^*XW)$ and let
+$m>0$ and $M$ be its least and greatest eigenvalues. We prove
+\begin{equation}\label{eq:weighted}
+ \|[A,B]\|_W^2\leq(1+M/m)\|A\|_W^2\|B\|_{\HS}^2.
+\end{equation}
+The coefficient is attained, for example, by $A=E_{21}$, $B=E_{12}$ and
+$W=\operatorname{diag}(2,5)$: both sides are $7$.
+The posing paper proves~(15) in dimension two and in the special cases in its Appendix~A. Liu~\cite[Theorems~1.1--1.2]{Liu} proves the full mixed-norm inequality by a similarity transformation and a Sylvester-map bound, and classifies nonzero equality pairs when $M>m$. Our proof instead bounds each projected commutator by the defect in the unweighted B\"ottcher--Wenzel inequality. The bound with \emph{both} factors weighted, equation~(14) of~\cite{MKOC}, is distinct: Kimura et al.~\cite[Appendix~A, Theorem~1]{KMO} prove it with one normal factor, and Suzuki~\cite[Theorem~1.3]{Suzuki} proves it for arbitrary factors. Equation~(16) follows from~(14) by $\|X\|_W^2\geq m\|X\|_{\HS}^2$.
+The text of V.~Shikunov's related preprint, \emph{Sharp Weighted B\"ottcher--Wenzel Inequalities via Variance Reduction}~\cite{Shikunov}, was not publicly accessible to us.
+
+\section*{1. A scalar translation estimate}
+Put $C_A=(A^*A+AA^*)/2$. For a density matrix $\rho\geq0$, $\tr\rho=1$, define
+\[
+ V_A(\rho)=\tr(\rho C_A)-|\tr(\rho A)|^2.
+\]
+We first give the finite-dimensional variance argument needed below.
+
+\begin{lemma}\label{lem:variance}
+There is a unit vector $v$ such that
+$V_A(\rho)\leq V_A(vv^*)$ for every density matrix $\rho$, and
+$\|\ad_A\|_{\HS\to\HS}^2\leq4V_A(vv^*)$.
+\end{lemma}
+\begin{proof}
+Compactness gives a maximizing density matrix $\rho_0$.
+Set $z=\tr(\rho_0A)$ and $K=C_A-\bar z A-zA^*$.
+Differentiating $V_A((1-t)\rho_0+t\sigma)$ at $t=0+$ gives
+$\tr((\sigma-\rho_0)K)\leq0$ for every density matrix $\sigma$.
+Thus $\rho_0$ is supported on the top eigenspace $L$ of the Hermitian matrix $K$.
+Its mean $z$ is a convex combination of values $\langle u,Au\rangle$ for
+unit vectors $u\in L$. By the Toeplitz--Hausdorff theorem~\cite{HJ}, the numerical range
+of the compression of $A$ to $L$ is convex, so some unit $v\in L$ has
+$\langle v,Av\rangle=z$. If $\lambda$ is the top eigenvalue of $K$, then
+$V_A(vv^*)=\lambda+|z|^2=V_A(\rho_0)$.
+
+For $B\neq0$, put $S=B^*B+BB^*$, $\rho_B=S/(2f(B))$ and $R=B^*A+AB^*$.
+Expansion and cyclicity of the trace give
+\[
+ f([A,B])+f(R)=\tr\bigl(S(A^*A+AA^*)\bigr),\qquad
+ \tr(SA)=\tr(RB).
+\]
+Since $|\tr(RB)|^2\leq f(R)f(B)$, these identities yield
+\[
+ 4f(B)V_A(\rho_B)
+ =f([A,B])+f(R)-\frac{|\tr(RB)|^2}{f(B)}
+ \geq f([A,B]).
+\]
+Taking the supremum over $f(B)=1$ proves the second assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:translation}
+The number $g=g(A)=2f(A)-\|\ad_A\|_{\HS\to\HS}^2$ is nonnegative, and for every $c\in\C$,
+\begin{equation}\label{eq:translation}
+ \|A-cI\|_{\op}^2\leq f(A)+2|c|^2+2|c|\sqrt g.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In an orthonormal basis whose first vector is the vector in Lemma~\ref{lem:variance},
+write $A=\begin{pmatrix}a&b^*\\ d&D\end{pmatrix}$.
+Then $V_A(vv^*)=(\|b\|^2+\|d\|^2)/2$, so that lemma gives
+\[
+ g\geq2\bigl(|a|^2+f(D)\bigr)\geq0.
+\]
+For a vector with block lengths $x,y$, the block lengths of its image under
+$A-cI$ are bounded by the entries of
+\[
+ T\binom{x}{y},\qquad
+ T=\begin{pmatrix}|a|+|c|&\|b\|\\ \|d\|&\|D\|_{\HS}+|c|\end{pmatrix}.
+\]
+Consequently $\|A-cI\|_{\op}^2\leq\|T\|_{\op}^2\leq f(T)$.
+The latter is $f(A)+2|c|^2+2|c|(|a|+\|D\|_{\HS})$.
+Finally $(|a|+\|D\|_{\HS})^2\leq2(|a|^2+f(D))\leq g$.
+For $n=1$ the lower block is empty and the same estimate applies.
+\end{proof}
+
+\section*{2. The projection estimate}
+For $H,Z\in M_n(\C)$ define
+$\mathcal L_H(Z)=AA^*Z-AZH^*-A^*ZH$.
+Equation~\eqref{eq:translation} and
+$AA^*-\bar c A-cA^*=(A-cI)(A-cI)^*-|c|^2I$ imply
+\begin{equation}\label{eq:scalar-pencil}
+ AA^*-\bar c A-cA^*\leq\bigl(f(A)+|c|^2+2|c|\sqrt g\bigr)I.
+\end{equation}
+We claim that if $r\geq0$ and $\|H\|_{\op}\leq r$, then
+\begin{equation}\label{eq:matrix-pencil}
+ \operatorname{Re}\tr\bigl(Z^*\mathcal L_H(Z)\bigr)
+ \leq\bigl(f(A)+r^2+2r\sqrt g\bigr)f(Z).
+\end{equation}
+For $H=rU$ with $U$ unitary, diagonalize $U=Q\operatorname{diag}(\zeta_j)Q^*$.
+Writing $z_j$ for the columns of $ZQ$, the left side is
+\[
+ \sum_j z_j^*\bigl(AA^*-r\bar\zeta_jA-r\zeta_jA^*\bigr)z_j,
+\]
+so~\eqref{eq:scalar-pencil}, with $|\zeta_j|=1$, proves~\eqref{eq:matrix-pencil}.
+If $r>0$, an SVD $H/r=V\operatorname{diag}(s_j)W^*$, $0\leq s_j\leq1$, gives
+\[
+ H=\frac r2(U_++U_-),\qquad
+ U_\pm=V\operatorname{diag}(s_j\pm i\sqrt{1-s_j^2})W^*.
+\]
+Both $U_\pm$ are unitary. The left side of~\eqref{eq:matrix-pencil} is real affine in $H$, so averaging proves the claim.
+For $r=0$, $H=0$ and it follows from $\|A\|_{\op}^2\leq f(A)$.
+
+\begin{theorem}\label{thm:projection}
+For every orthogonal projection $P=P^*=P^2$ and all complex $A,B$,
+\begin{equation}\label{eq:projection}
+ f([A,B]P)\leq\bigl(f(A)+2f(AP)+2\sqrt{f(AP)g(A)}\bigr)f(B).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $r=\sqrt{f(AP)}$, $H=PAP$ and $K=PA^*AP$.
+Then $\|H\|_{\op}\leq r$ and $0\leq K\leq r^2I$.
+For $Z=ZP$, direct expansion gives
+\[
+ [A,[A^*,Z]]P=\mathcal L_H(Z)+ZK.
+\]
+The Hilbert--Schmidt adjoint of $\ad_A$ is $\ad_{A^*}$.
+Since $PZ^*=Z^*$, trace cyclicity and~\eqref{eq:matrix-pencil} therefore give
+\begin{align*}
+ f([A^*,Z])
+ &=\operatorname{Re}\tr\bigl(Z^*[A,[A^*,Z]]P\bigr)\\
+ &\leq\bigl(f(A)+r^2+2r\sqrt g\bigr)f(Z)+\tr(Z^*ZK)\\
+ &\leq\bigl(f(A)+2r^2+2r\sqrt g\bigr)f(Z).
+\end{align*}
+Now the adjoint of $T:B\mapsto[A,B]P$ is $T^*:Y\mapsto[A^*,YP]$.
+Apply the preceding estimate with $Z=YP$, using $f(YP)\leq f(Y)$.
+Equality of the norms of a linear map and its adjoint proves~\eqref{eq:projection}.
+\end{proof}
+
+\section*{3. From projections to arbitrary positive weights}
+Let $s\geq0$ and $W=I+sP$. Then $\|X\|_W^2=f(X)+sf(XP)$.
+By the definition of $g$, $f([A,B])\leq(2f(A)-g)f(B)$.
+Combining this with Theorem~\ref{thm:projection} gives
+\begin{align*}
+ &(2+s)\|A\|_W^2f(B)-\|[A,B]\|_W^2\\
+ &\quad\geq\bigl(g-2s\sqrt{f(AP)g}+s^2f(AP)\bigr)f(B)\\
+ &\quad=\bigl(\sqrt g-s\sqrt{f(AP)}\bigr)^2f(B)\geq0.
+\end{align*}
+For general $W>0$, the case $M=m$ follows by taking $s=0$.
+Otherwise put $s=M/m-1$ and $Q=(W/m-I)/s$, so $0\leq Q\leq I$.
+Write the eigenvalues of $Q$ as $0\leq q_1\leq\cdots\leq q_n\leq1$,
+put $q_0=0$, and let $P_j$ project onto its eigenvectors numbered $j$ through $n$.
+Then
+\[
+ Q=\sum_{j=1}^n(q_j-q_{j-1})P_j,
+ \qquad \sum_{j=1}^n(q_j-q_{j-1})=q_n\leq1.
+\]
+Adding the projection $P_0=0$ with weight $1-q_n$ expresses $W/m$
+as a convex combination of $I+sP_j$. The squared weighted norms are linear
+in $W$. Summing their two-level inequalities and multiplying by $m$ proves~\eqref{eq:weighted}.
+
+\paragraph{Relaxation-rate consequence.}
+With the conventions of~\cite[\S3.2, eqs.~(26)--(28)]{MKOC}, let $W$ be a faithful stationary state of a GKLS generator in dimension $n\geq2$, with jump operators $L_k$ of unit Frobenius norm and coefficients $\gamma_k\geq0$. Apply~\eqref{eq:weighted} to $A=Y_\alpha$ and $B=L_k$, where $Y_\alpha$ is the nonzero dual-generator eigenoperator in equation~(27) of~\cite{MKOC}. Then $\|[L_k,Y_\alpha]\|_W^2/\|Y_\alpha\|_W^2\leq 1+M/m$. Substitution in~(27) and the rate sum identity $\sum_k\gamma_k=n^{-1}\sum_{\beta=1}^{n^2-1}\Gamma_\beta$ give their equation~(28):
+\begin{equation}\label{eq:gkls}
+ \Gamma_\alpha\leq\frac{1+M/m}{2n}\sum_{\beta=1}^{n^2-1}\Gamma_\beta.
+\end{equation}
+
+\paragraph{Proof coverage.}
+In \href{\leanbase WeightedBotcherWenzel.lean}{\texttt{WeightedBotcherWenzel.lean}}, \texttt{result} gives~\eqref{eq:weighted} and \texttt{projection\_gap} gives~\eqref{eq:projection}. In \href{\leanbase CommutatorGap.lean}{\texttt{CommutatorGap.lean}}, \texttt{gap\_nonnegative} and \texttt{translation\_gap} give Lemma~\ref{lem:translation}. In \href{\leanbase CartesianVariance.lean}{\texttt{CartesianVariance.lean}}, \texttt{pure\_variance\_maximizer} gives the density-matrix maximum in Lemma~\ref{lem:variance}, and \texttt{commutator\_pure\_max\_bound} gives the corresponding bound for each $B$; taking the supremum gives the displayed operator-norm form. Equation~\eqref{eq:gkls} is a written consequence of~\eqref{eq:weighted} and the cited rate identities. The finite checks use exact arithmetic: selected trace and projection identities in dimensions one through four, six two-dimensional projection-operator cases, polynomial identities for the square completion, and the displayed equality example.
+
+\paragraph{License.} \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}
+\bibitem{MKOC} A.~Mayumi, G.~Kimura, H.~Ohno and D.~Chru\'sci\'nski,
+B\"ottcher--Wenzel inequality for weighted Frobenius norms and its application to quantum physics,
+\emph{Linear Algebra Appl.} \textbf{700} (2024), 35--49,
+\href{https://doi.org/10.1016/j.laa.2024.07.013}{doi:10.1016/j.laa.2024.07.013}; \href{https://arxiv.org/abs/2403.04199v2}{arXiv:2403.04199v2}.
+\bibitem{KMO} G.~Kimura, A.~Mayumi, H.~Ohno, J.~Lee and D.~Chru\'sci\'nski,
+Beyond Robertson--Schr\"odinger: A General Uncertainty Relation Unveiling Hidden Noncommutative Trade-offs,
+\emph{npj Quantum Information} (2026), \href{https://doi.org/10.1038/s41534-026-01374-0}{doi:10.1038/s41534-026-01374-0}; \href{https://arxiv.org/abs/2504.20404v5}{arXiv:2504.20404v5}, Appendix~A.
+\bibitem{Liu} Z.~Liu, Rigidity and stability for a weighted B\"ottcher--Wenzel inequality,
+Zenodo preprint (18 October 2026), \href{https://doi.org/10.5281/zenodo.23452969}{doi:10.5281/zenodo.23452969}, Theorems~1.1--1.2.
+\bibitem{Suzuki} T.~Suzuki, A proof of the weighted B\"ottcher--Wenzel inequality conjectured by Mayumi, Kimura, Ohno and Chru\'sci\'nski,
+\href{https://arxiv.org/abs/2611.28196v1}{arXiv:2611.28196v1} (2026), Theorem~1.3.
+\bibitem{Shikunov} V.~Shikunov, Sharp Weighted B\"ottcher--Wenzel Inequalities via Variance Reduction,
+preprint DOI registered 27 September 2026, \href{https://doi.org/10.13140/RG.2.2.23592.94723}{doi:10.13140/RG.2.2.23592.94723}.
+\bibitem{HJ} R.~A.~Horn and C.~R.~Johnson, \emph{Topics in Matrix Analysis},
+Cambridge University Press, 1991, Section~1.1 (numerical ranges).
+\end{thebibliography}
+\end{document}

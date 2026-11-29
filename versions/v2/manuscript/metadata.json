@@ -1,0 +1,15 @@
+{
+  "id": "mayumi-kimura-ohno-chruscinski-2024-weighted-bottcher-wenzel-ii",
+  "revision": 2,
+  "problem_ids": ["mayumi-kimura-ohno-chruscinski-2024-weighted-bottcher-wenzel-ii"],
+  "topic": "Conjecture 1(ii) on the mixed weighted–unweighted commutator bound",
+  "title": "The weighted Böttcher–Wenzel conjecture of Mayumi, Kimura, Ohno and Chruściński: the mixed-norm case",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We prove Conjecture 1(ii), equation (15) of Mayumi, Kimura, Ohno and Chruściński (§2, p. 6 of arXiv:2403.04199v2): for complex square matrices A,B and a positive definite weight W with extreme eigenvalues m and M, the squared weighted Frobenius norm of [A,B] is at most (1+M/m) times the squared weighted Frobenius norm of A times the squared Frobenius norm of B. The proof uses a projection estimate controlled by the unweighted commutator gap and a square completion for two-level weights. This is a different proof of the same inequality as Liu's Theorem 1.1 (doi:10.5281/zenodo.23452969).",
+  "summary": "Written and Lean proofs cover the mixed-norm inequality and the auxiliary projection estimate in finite dimensions. The relaxation-rate bound is a written corollary. Exact calculations cover selected matrices in dimensions 1–4, six two-dimensional projection-operator cases, identities for the square completion and a numerical equality example.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/825c45ec540a33564ceff35e4e368ddc0e95f6ae/D5/S3/Quantum/Matrix/WeightedBotcherWenzel.lean"
+}

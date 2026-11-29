@@ -1,0 +1,125 @@
+{
+  "arithmetic": "exact Q(i), no numerical approximations used in assertions",
+  "matrix_identity_cases": [
+    {
+      "dimension": 1,
+      "projection_rank": 0,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 1,
+      "projection_rank": 1,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 2,
+      "projection_rank": 0,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 2,
+      "projection_rank": 1,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 2,
+      "projection_rank": 2,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 3,
+      "projection_rank": 0,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 3,
+      "projection_rank": 1,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 3,
+      "projection_rank": 2,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 3,
+      "projection_rank": 3,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 4,
+      "projection_rank": 0,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 4,
+      "projection_rank": 1,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 4,
+      "projection_rank": 2,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 4,
+      "projection_rank": 3,
+      "exact_trace_and_projection_identities": "pass"
+    },
+    {
+      "dimension": 4,
+      "projection_rank": 4,
+      "exact_trace_and_projection_identities": "pass"
+    }
+  ],
+  "projection_operator_cases": [
+    {
+      "A": "nilpotent",
+      "rank": 0,
+      "g": "0",
+      "bound": "1",
+      "all_principal_minors_nonnegative": true
+    },
+    {
+      "A": "nilpotent",
+      "rank": 1,
+      "g": "0",
+      "bound": "43/25",
+      "all_principal_minors_nonnegative": true
+    },
+    {
+      "A": "nilpotent",
+      "rank": 2,
+      "g": "0",
+      "bound": "3",
+      "all_principal_minors_nonnegative": true
+    },
+    {
+      "A": "Hermitian",
+      "rank": 0,
+      "g": "0",
+      "bound": "2",
+      "all_principal_minors_nonnegative": true
+    },
+    {
+      "A": "Hermitian",
+      "rank": 1,
+      "g": "0",
+      "bound": "4",
+      "all_principal_minors_nonnegative": true
+    },
+    {
+      "A": "Hermitian",
+      "rank": 2,
+      "g": "0",
+      "bound": "6",
+      "all_principal_minors_nonnegative": true
+    }
+  ],
+  "defect_expansion": "zero polynomial",
+  "square_completion": "zero polynomial",
+  "sharpness": {
+    "left": "7",
+    "right": "7"
+  }
+}
